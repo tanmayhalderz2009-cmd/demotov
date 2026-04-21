@@ -1,0 +1,1363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Tov — Premium Editorial Redesign</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Crimson+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #fef3c7;
+            font-family: 'Crimson Pro', serif;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            line-height: 1.6;
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           NAVIGATION
+           ────────────────────────────────────────────────────────────── */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            transition: all 0.5s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(217, 119, 6, 0.2);
+            padding: 0.75rem 1.5rem;
+        }
+
+        .nav-logo {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: #fef3c7;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-logo span {
+            color: #d97706;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #fcd34d;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #d97706;
+        }
+
+        .nav-cta {
+            display: none;
+            padding: 0.5rem 1.4rem;
+            border: 1px solid #d97706;
+            color: #d97706;
+            font-family: 'Fraunces', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: #d97706;
+            color: #0f172a;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background: #fef3c7;
+            transition: all 0.35s;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.97);
+            z-index: 49;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+
+        .mobile-menu.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-menu a {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 2.2rem;
+            color: #fef3c7;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .mobile-menu a:hover {
+            color: #d97706;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+            .nav-cta {
+                display: block;
+            }
+            .hamburger {
+                display: none;
+            }
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           HERO SECTION
+           ────────────────────────────────────────────────────────────── */
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding-top: 5rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, #0f172a via #1e293b, #0f172a);
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 30%, rgba(217, 119, 6, 0.1) 0%, transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 56rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            text-align: center;
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #d97706;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-eyebrow::before,
+        .hero-eyebrow::after {
+            content: '';
+            width: 2rem;
+            height: 1px;
+            background: #d97706;
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-weight: 300;
+            font-style: italic;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            color: #fef3c7;
+            line-height: 1.1;
+        }
+
+        h1 span {
+            color: #d97706;
+        }
+
+        .hero-sub {
+            font-size: 1.25rem;
+            color: #fde68a;
+            font-style: italic;
+            margin-bottom: 2rem;
+            max-width: 32rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 4rem;
+        }
+
+        @media (min-width: 640px) {
+            .hero-actions {
+                flex-direction: row;
+            }
+        }
+
+        .btn-primary {
+            padding: 0.75rem 2rem;
+            background: #d97706;
+            color: #0f172a;
+            font-family: 'Fraunces', serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #f59e0b;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            padding: 0.75rem 2rem;
+            border: 1px solid rgba(254, 243, 199, 0.4);
+            color: #fef3c7;
+            font-family: 'Fraunces', serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: transparent;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            border-color: #d97706;
+            color: #d97706;
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #d97706;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 3rem;
+            background: linear-gradient(to bottom, transparent, #d97706);
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           TICKER
+           ────────────────────────────────────────────────────────────── */
+
+        .ticker {
+            background: #d97706;
+            color: #0f172a;
+            padding: 0.75rem 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 3;
+        }
+
+        .ticker-track {
+            display: flex;
+            gap: 0;
+            animation: marquee 30s linear infinite;
+            white-space: nowrap;
+            width: max-content;
+        }
+
+        .ticker-item {
+            font-family: 'Fraunces', serif;
+            font-size: 0.85rem;
+            padding: 0 2rem;
+            letter-spacing: 0.05em;
+        }
+
+        .ticker-dot {
+            opacity: 0.4;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(-100% - 2rem));
+            }
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           SECTIONS
+           ────────────────────────────────────────────────────────────── */
+
+        section {
+            padding: 5rem 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            section {
+                padding: 7rem 3rem;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            section {
+                padding: 8rem 6rem;
+            }
+        }
+
+        .section-eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #d97706;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-eyebrow::before {
+            content: '';
+            width: 1.5rem;
+            height: 1px;
+            background: #d97706;
+        }
+
+        h2 {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: clamp(2rem, 6vw, 4rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 span {
+            color: #d97706;
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           ABOUT SECTION
+           ────────────────────────────────────────────────────────────── */
+
+        #about {
+            background: #1e293b;
+        }
+
+        .about-inner {
+            max-width: 72rem;
+            margin: 0 auto;
+            display: grid;
+            gap: 3rem;
+        }
+
+        @media (min-width: 900px) {
+            .about-inner {
+                grid-template-columns: 1fr 1fr;
+                align-items: center;
+                gap: 5rem;
+            }
+        }
+
+        .about-text p {
+            color: rgba(254, 243, 199, 0.75);
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(217, 119, 6, 0.2);
+        }
+
+        .stat-num {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 2.2rem;
+            color: #d97706;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #d97706;
+            margin-top: 0.3rem;
+        }
+
+        .about-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+            border-radius: 0.5rem;
+            position: relative;
+        }
+
+        .about-img-wrap {
+            position: relative;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+        }
+
+        .about-badge strong {
+            color: #d97706;
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           MENU SECTION
+           ────────────────────────────────────────────────────────────── */
+
+        #menu {
+            background: #0f172a;
+        }
+
+        .menu-header {
+            margin-bottom: 3rem;
+        }
+
+        .menu-header > div:first-child {
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-header p {
+            max-width: 20rem;
+            color: #d97706;
+            font-size: 0.95rem;
+        }
+
+        .menu-grid {
+            max-width: 72rem;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .dish-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dish-card:hover {
+            border-color: rgba(217, 119, 6, 0.5);
+        }
+
+        .dish-korean {
+            font-size: 2.25rem;
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            color: rgba(217, 119, 6, 0.4);
+            margin-bottom: 0.5rem;
+        }
+
+        .dish-tag {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #d97706;
+            margin-bottom: 0.5rem;
+        }
+
+        .dish-name {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: #fef3c7;
+        }
+
+        .dish-desc {
+            color: rgba(254, 243, 199, 0.75);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .dish-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .dish-price {
+            color: #d97706;
+            font-family: 'Fraunces', serif;
+        }
+
+        .dish-arrow {
+            color: #d97706;
+            transition: transform 0.3s;
+        }
+
+        .dish-card:hover .dish-arrow {
+            transform: translateX(4px);
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           GALLERY SECTION
+           ────────────────────────────────────────────────────────────── */
+
+        #gallery {
+            background: #1e293b;
+        }
+
+        .gallery-header {
+            margin-bottom: 3rem;
+        }
+
+        .gallery-grid {
+            max-width: 72rem;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 0.5rem;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           REVIEWS SECTION
+           ────────────────────────────────────────────────────────────── */
+
+        #reviews {
+            background: #0f172a;
+        }
+
+        .reviews-header {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 900px) {
+            .reviews-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+            }
+        }
+
+        .review-grid {
+            max-width: 72rem;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            padding: 1.5rem;
+        }
+
+        .review-stars {
+            color: #d97706;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            color: rgba(254, 243, 199, 0.75);
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .review-rating {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 3rem;
+            color: #d97706;
+            line-height: 1;
+        }
+
+        .review-count {
+            color: #d97706;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            margin-top: 0.5rem;
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           CONTACT SECTION
+           ────────────────────────────────────────────────────────────── */
+
+        #contact {
+            background: #1e293b;
+        }
+
+        .contact-inner {
+            max-width: 72rem;
+            margin: 0 auto;
+            display: grid;
+            gap: 3rem;
+        }
+
+        @media (min-width: 900px) {
+            .contact-inner {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+        }
+
+        .map-wrap {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+
+        .map-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: invert(0.85) hue-rotate(180deg) saturate(0.7) brightness(0.9);
+        }
+
+        .info-block {
+            margin-bottom: 2rem;
+        }
+
+        .info-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #d97706;
+            margin-bottom: 0.4rem;
+        }
+
+        .info-val {
+            font-size: 1.05rem;
+            color: #fef3c7;
+            line-height: 1.6;
+        }
+
+        .info-val a {
+            color: #fef3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-val a:hover {
+            color: #d97706;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.3rem 0.8rem;
+        }
+
+        .hours-grid span:nth-child(odd) {
+            color: #d97706;
+            font-size: 0.9rem;
+        }
+
+        .hours-grid span:nth-child(even) {
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            color: #d97706;
+            text-decoration: none;
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            color: #d97706;
+            border-color: #d97706;
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           CTA BAND
+           ────────────────────────────────────────────────────────────── */
+
+        .cta-band {
+            background: #0f172a;
+            padding: 5rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid rgba(217, 119, 6, 0.2);
+        }
+
+        .cta-band-ko {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Fraunces', serif;
+            font-size: clamp(120px, 28vw, 320px);
+            font-weight: 800;
+            color: rgba(217, 119, 6, 0.04);
+            pointer-events: none;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .cta-band-title {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            color: #fef3c7;
+            line-height: 1.2;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 1rem;
+        }
+
+        .cta-band-sub {
+            color: rgba(254, 243, 199, 0.6);
+            font-size: 1.05rem;
+            margin: 1rem auto 2.5rem;
+            max-width: 30rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-band .btn-primary {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           FOOTER
+           ────────────────────────────────────────────────────────────── */
+
+        footer {
+            background: #1e293b;
+            border-top: 1px solid rgba(217, 119, 6, 0.2);
+            padding: 2rem 1.5rem;
+        }
+
+        .footer-inner {
+            max-width: 72rem;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 1.6rem;
+            color: #fef3c7;
+            letter-spacing: 0.04em;
+        }
+
+        .footer-logo span {
+            color: #d97706;
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: #d97706;
+            text-align: center;
+            flex: 1;
+        }
+
+        .footer-ig {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #d97706;
+            text-decoration: none;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .footer-ig:hover {
+            color: #d97706;
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: rgba(217, 119, 6, 0.2);
+            margin: 1.2rem 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #d97706;
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           WHATSAPP BUTTON
+           ────────────────────────────────────────────────────────────── */
+
+        .wa-float {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 40;
+            width: 3.5rem;
+            height: 3.5rem;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .wa-float:hover {
+            transform: translateY(-3px) scale(1.08);
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45);
+        }
+
+        .wa-float svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            fill: #fff;
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           RESPONSIVE
+           ────────────────────────────────────────────────────────────── */
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.75rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="nav">
+        <a class="nav-logo" onclick="scrollToSection('home')"><span>카페</span> TOV</a>
+        <ul class="nav-links">
+            <li><a onclick="scrollToSection('about')">Story</a></li>
+            <li><a onclick="scrollToSection('menu')">Menu</a></li>
+            <li><a onclick="scrollToSection('gallery')">Gallery</a></li>
+            <li><a onclick="scrollToSection('reviews')">Reviews</a></li>
+            <li><a onclick="scrollToSection('contact')">Visit</a></li>
+        </ul>
+        <a class="nav-cta" onclick="scrollToSection('contact')">Reserve</a>
+        <div class="hamburger" id="ham">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a onclick="scrollToSection('about')">Story</a>
+        <a onclick="scrollToSection('menu')">Menu</a>
+        <a onclick="scrollToSection('gallery')">Gallery</a>
+        <a onclick="scrollToSection('reviews')">Reviews</a>
+        <a onclick="scrollToSection('contact')">Visit Us</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-eyebrow">Kolkata's Finest Korean</div>
+            <h1>Cafe <span>Tov</span></h1>
+            <p class="hero-sub">Where Seoul meets Kolkata — homemade, heartfelt, unforgettable.</p>
+            <div class="hero-actions">
+                <button class="btn-primary" onclick="scrollToSection('menu')">Explore Menu</button>
+                <button class="btn-outline" onclick="scrollToSection('contact')">Find Us</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker">
+        <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-inner">
+            <div>
+                <div class="section-eyebrow">Our Story</div>
+                <h2>A taste of <span>Korea</span>, no visa required.</h2>
+                <p>Cafe Tov was born from a Korean couple's love for food and their deep admiration for Bengali culture. Tucked into Ajoy Nagar, South Kolkata, every dish here is cooked with the soul of a home kitchen — comforting, generous, and real.</p>
+                <p>The lady owner speaks Bengali beautifully, calls customers by name, and makes you feel like you've been coming here for years on your very first visit. That warmth isn't policy — it's who they are.</p>
+                <button class="btn-primary" onclick="scrollToSection('menu')" style="margin-top: 1.5rem;">See What We Cook</button>
+
+                <div class="about-stats">
+                    <div>
+                        <div class="stat-num">4.5★</div>
+                        <div class="stat-label">Google Rating</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">1000+</div>
+                        <div class="stat-label">Reviews</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">#27</div>
+                        <div class="stat-label">Cafe in Kolkata</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-img-wrap">
+                <img src="https://img02.restaurantguru.com/c1ef-Cafe-Tov-Kolkata-interior.jpg" alt="Cafe Tov Interior" class="about-img">
+                <div class="about-badge"><strong>Korean</strong> Owned</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <div class="menu-header">
+            <div>
+                <div class="section-eyebrow">What We Serve</div>
+                <h2>Signature <span>Dishes</span></h2>
+            </div>
+            <p>From crispy Tangsuyuk to soul-warming ramen — every plate is made to order, made with care.</p>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="gallery-header">
+            <div class="section-eyebrow">The Vibe</div>
+            <h2>A space that feels like <span>home</span></h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://img02.restaurantguru.com/cf07-Cafe-Cafe-Tov-interior.jpg" alt="Cafe Tov interior">
+            </div>
+            <div class="gallery-item">
+                <img src="https://img02.restaurantguru.com/c1ef-Cafe-Tov-Kolkata-interior.jpg" alt="Cafe Tov seating">
+            </div>
+            <div class="gallery-item">
+                <img src="https://img02.restaurantguru.com/c088-Cafe-Tov-Kolkata-interior-1.jpg" alt="Cafe Tov dining">
+            </div>
+            <div class="gallery-item">
+                <img src="https://img02.restaurantguru.com/c990-Cafe-Tov-Kolkata-exterior.jpg" alt="Cafe Tov exterior">
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews">
+        <div class="reviews-header">
+            <div>
+                <div class="section-eyebrow">What People Say</div>
+                <h2>Loved by <span>Kolkata</span></h2>
+            </div>
+            <div style="text-align: right;">
+                <div class="review-rating">4.5</div>
+                <div class="review-count">1,087+ Google reviews</div>
+            </div>
+        </div>
+        <div class="review-grid" id="reviewGrid"></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-inner">
+            <div>
+                <div class="section-eyebrow">Location</div>
+                <h2 style="margin-bottom: 2rem;">Come find <span>us</span></h2>
+                <div class="map-wrap">
+                    <iframe src="https://maps.google.com/maps?q=22.490197,88.394947&z=17&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Cafe Tov on Google Maps"></iframe>
+                </div>
+            </div>
+            <div>
+                <div class="info-block">
+                    <div class="info-label">Address</div>
+                    <div class="info-val">C-234, Survey Park Road<br>Ajoy Nagar, Kolkata — 700075<br>West Bengal, India</div>
+                </div>
+                <div class="info-block">
+                    <div class="info-label">Phone / WhatsApp</div>
+                    <div class="info-val"><a href="tel:+919007548012">+91 90075 48012</a></div>
+                </div>
+                <div class="info-block">
+                    <div class="info-label">Opening Hours</div>
+                    <div class="info-val">
+                        <div class="hours-grid">
+                            <span>Mon – Fri</span><span>12:00 PM – 10:00 PM</span>
+                            <span>Sat – Sun</span><span>11:00 AM – 10:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-block">
+                    <div class="info-label">We Accept</div>
+                    <div class="info-val">Cash · All major cards · UPI<br>Delivery · Takeaway · Dine-in</div>
+                </div>
+                <div class="social-links">
+                    <a class="social-link" href="https://instagram.com/cafe__tov" target="_blank" rel="noopener">Instagram</a>
+                    <a class="social-link" href="https://wa.me/919007548012" target="_blank" rel="noopener">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Band -->
+    <div class="cta-band">
+        <div class="cta-band-ko">예약</div>
+        <p class="cta-band-title">Ready for an <span>unforgettable</span> meal?</p>
+        <p class="cta-band-sub">No visa needed. Just come hungry. Reservations welcome via WhatsApp.</p>
+        <a class="btn-primary" href="https://wa.me/919007548012?text=Hi!%20I'd%20like%20to%20make%20a%20table%20reservation." target="_blank">Book a Table</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo"><span>카페</span> Tov</div>
+            <div class="footer-copy">C-234 Survey Park Road, Ajoy Nagar, Kolkata · +91 90075 48012</div>
+            <a class="footer-ig" href="https://instagram.com/cafe__tov" target="_blank" rel="noopener">@cafe__tov</a>
+        </div>
+        <div class="divider"></div>
+        <div class="footer-bottom">© 2025 Cafe Tov. All rights reserved. Made with 사랑 in Kolkata.</div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a class="wa-float" href="https://wa.me/919007548012?text=Hi%20Cafe%20Tov!%20I'd%20like%20to%20make%20a%20reservation." target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <script>
+        // ──────────────────────────────────────────────────────────────
+        // NAVIGATION
+        // ──────────────────────────────────────────────────────────────
+
+        const nav = document.getElementById('nav');
+        const ham = document.getElementById('ham');
+        const mob = document.getElementById('mobileMenu');
+
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 60);
+        }, { passive: true });
+
+        ham.addEventListener('click', () => {
+            ham.classList.toggle('open');
+            mob.classList.toggle('open');
+            document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+        });
+
+        function closeMob() {
+            ham.classList.remove('open');
+            mob.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        mob.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMob));
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                closeMob();
+            }
+        }
+
+        window.scrollToSection = scrollToSection;
+
+        // ──────────────────────────────────────────────────────────────
+        // TICKER
+        // ──────────────────────────────────────────────────────────────
+
+        const tickerItems = [
+            { en: 'Tangsuyuk Ramen', ko: '탕수육 라면' },
+            { en: 'Dakgangjeong', ko: '닭강정' },
+            { en: 'Beef Bulgogi', ko: '불고기' },
+            { en: 'Kimbap', ko: '김밥' },
+            { en: 'Jajangmyeon', ko: '자장면' },
+            { en: 'Tiramisu Cake', ko: '티라미수' },
+            { en: 'Bubble Tea', ko: '버블티' },
+            { en: 'Tteokbokki', ko: '떡볶이' },
+            { en: 'Bibimbap', ko: '비빔밥' },
+            { en: 'Kimchi Fried Rice', ko: '김치볶음밥' },
+        ];
+
+        const track = document.getElementById('tickerTrack');
+        [...tickerItems, ...tickerItems].forEach(it => {
+            const s = document.createElement('span');
+            s.className = 'ticker-item';
+            s.innerHTML = `${it.ko} ${it.en}`;
+            track.appendChild(s);
+            const dot = document.createElement('span');
+            dot.className = 'ticker-dot';
+            dot.innerHTML = ' • ';
+            track.appendChild(dot);
+        });
+
+        // ──────────────────────────────────────────────────────────────
+        // MENU
+        // ──────────────────────────────────────────────────────────────
+
+        const dishes = [
+            {
+                korean: '탕수육',
+                name: 'Tangsuyuk Ramen',
+                tag: 'Fan Favourite',
+                desc: 'Crispy fried chicken in sweet & tangy sauce, swimming in a rich ramen broth. The signature bowl that keeps guests coming back.',
+                price: '₹400–600',
+            },
+            {
+                korean: '닭강정',
+                name: 'Dakgangjeong',
+                tag: 'Must Try',
+                desc: 'Korean glazed fried chicken with a sticky, spicy-sweet sauce and a satisfying crunch in every single bite.',
+                price: '₹350–550',
+            },
+            {
+                korean: '불고기',
+                name: 'Beef Bulgogi Baekban',
+                tag: 'Comfort Food',
+                desc: 'Marinated beef with sesame and soy, served over steamed rice with a full spread of banchan sides. A complete Korean meal.',
+                price: '₹600–800',
+            },
+            {
+                korean: '김밥',
+                name: 'Non-Veg Kimbap',
+                tag: 'Street Classic',
+                desc: 'Korean rice rolls packed with vegetables, egg, and seasoned meat — fresh, light, and utterly addictive. Korea\'s answer to the lunchbox.',
+                price: '₹250–400',
+            },
+            {
+                korean: '자장면',
+                name: 'Jajangmyeon',
+                tag: 'Noodle Glory',
+                desc: 'Thick wheat noodles draped in a rich, earthy black bean sauce. Deeply satisfying, unmistakably Korean, deeply comforting.',
+                price: '₹350–500',
+            },
+            {
+                korean: '티라미수',
+                name: 'Tiramisu Cake',
+                tag: 'Dessert',
+                desc: 'Light, luscious, freshly prepared tiramisu — the perfect end to every meal. Pairs beautifully with their Korean coffee or bubble tea.',
+                price: '₹200–300',
+            },
+        ];
+
+        const menuGrid = document.getElementById('menuGrid');
+        dishes.forEach(dish => {
+            const card = document.createElement('div');
+            card.className = 'dish-card';
+            card.innerHTML = `
+                <div class="dish-korean">${dish.korean}</div>
+                <div class="dish-tag">${dish.tag}</div>
+                <div class="dish-name">${dish.name}</div>
+                <div class="dish-desc">${dish.desc}</div>
+                <div class="dish-footer">
+                    <span class="dish-price">${dish.price}</span>
+                    <div class="dish-arrow">→</div>
+                </div>
+            `;
+            menuGrid.appendChild(card);
+        });
+
+        // ──────────────────────────────────────────────────────────────
+        // REVIEWS
+        // ──────────────────────────────────────────────────────────────
+
+        const reviews = [
+            'The food is authentic and delicious. The owner is very welcoming and makes you feel at home. Highly recommended!',
+            'Best Korean food in Kolkata! The atmosphere is cozy and the service is impeccable. Will definitely come back.',
+            'A hidden gem! The Tangsuyuk ramen is absolutely incredible. Worth every penny.',
+            'Finally found authentic Korean cuisine in Kolkata. The owner\'s warmth and hospitality is unmatched.',
+        ];
+
+        const reviewGrid = document.getElementById('reviewGrid');
+        reviews.forEach(review => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">"${review}"</div>
+            `;
+            reviewGrid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
